@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ultra-Premium Warm Luxury Light Palette */
+  --color-dark: #1e293b;
+  /* Slate 800 for high contrast but soft feel */
+  --color-dark-card: #ffffff;
+  --color-navy: #1d3557;
+  --color-navy-light: #457b9d;
+  --color-accent-gold: #c5a35d;
+  --color-accent-gold-light: #d4b87e;
+  --color-light: #ffffff;
+  --color-light-muted: #64748b;
+  /* Slate 500 for secondary text */
+  --color-glass-border: rgba(255, 255, 255, 0.6);
+
+  /* Visual Comfort & Anti-Overlap */
+  --font-family-cairo: "Cairo", sans-serif;
+
+  --shadow-luxury: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --shadow-elite: 0 0 25px rgba(197, 163, 93, 0.05);
+
+  --radius-elite: 0px;
+  --radius-2xl: 12px;
+  --radius-3xl: 24px;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FDFCF8] text-[#1e293b] font-[family-name:var(--font-family-cairo)] antialiased selection:bg-accent-gold selection:text-white;
+    line-height: 1.8;
+  }
+}
+
+@layer components {
+
+  /* Strict Container for Visual Comfort */
+  .container-comfort {
+    @apply max-w-7xl mx-auto px-6 md:px-12;
+  }
+
+  /* Radical Section Spacing */
+  .section-comfort {
+    @apply py-32 md:py-40 lg:py-48;
+  }
+
+  /* Readability Constraint for Text Blocks */
+  .text-readable {
+    @apply max-w-3xl mx-auto text-center leading-relaxed;
+  }
+
+  /* Anti-Overlap Vertical Rhythm */
+  .heading-v-rhythm {
+    @apply mb-12 md:mb-16;
+  }
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDFCF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 999px;
+  border: 2px solid #FDFCF8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-accent-gold);
+  color: white;
+}
