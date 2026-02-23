@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Send, CheckCircle2 } from 'lucide-react';
+import { Send, CheckCircle2, MapPin, Phone, Globe } from 'lucide-react';
 
 export default function Contact() {
     const [submitted, setSubmitted] = useState(false);
@@ -18,9 +18,9 @@ export default function Contact() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="bg-transparent pt-40"
         >
-            <div className="container-comfort pb-32">
-                {/* Anti-Overlap Header Section */}
-                <div className="flex flex-col items-center text-center mb-32">
+            <div className="container-comfort pb-32 font-['Cairo']">
+                {/* Header Section */}
+                <div className="flex flex-col items-center text-center mb-24">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -28,50 +28,78 @@ export default function Contact() {
                         className="space-y-8"
                     >
                         <span className="text-accent-gold font-bold text-[10px] uppercase tracking-[0.6em] block text-center">Global Presence</span>
-                        <h1 className="text-6xl md:text-8xl font-bold text-[#1e293b] tracking-tighter leading-tight text-center">
+                        <h1 className="text-6xl md:text-8xl font-black text-[#1e293b] tracking-tighter leading-tight text-center">
                             تواصل مع <span className="text-accent-gold italic font-light">النخبة</span>
                         </h1>
                     </motion.div>
 
-                    <div className="max-w-3xl mx-auto mt-12">
+                    <div className="max-w-3xl mx-auto mt-10">
                         <p className="text-xl text-slate-500 font-light leading-relaxed">
                             نحن هنا لصياغة فصول جديدة في رحلتكم الاستثمارية. تواصل مع مستشارينا لتجربة عقارية تتسم بالوضوح والنتائج الاستثنائية.
                         </p>
                     </div>
                 </div>
 
-                {/* Surgical Two-Column Spacing (gap-40) */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 lg:gap-40 items-start">
+                {/* Main Content Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-                    {/* Clinical Info Cluster - Absolute RTL alignment */}
-                    <div className="space-y-24 order-2 lg:order-1">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-20 text-right">
-                            <div className="space-y-8">
-                                <span className="text-accent-gold text-[10px] font-black uppercase tracking-[0.5em] block">Baghdad Office</span>
-                                <p className="text-2xl font-light text-[#1e293b] leading-snug">
-                                    حي المنصور <br />
-                                    شارع الأميرات - البرج الذهبي
-                                </p>
-                            </div>
-                            <div className="space-y-8">
-                                <span className="text-accent-gold text-[10px] font-black uppercase tracking-[0.5em] block">Prestige Line</span>
-                                <div className="space-y-4">
-                                    <p className="text-2xl font-bold text-[#1e293b] tracking-widest" dir="ltr">0770 000 0000</p>
-                                    <p className="text-xl font-light text-slate-400">concierge@elitehorizons.iq</p>
-                                </div>
-                            </div>
-                        </div>
+                    {/* Left Side: Interactive Info Cards (Takes 5 cols on lg) */}
+                    <div className="lg:col-span-5 space-y-8 order-2 lg:order-1 flex flex-col h-full justify-between">
 
-                        <div className="pt-24 border-t border-slate-100 space-y-10 text-right">
-                            <span className="text-accent-gold text-[10px] font-bold uppercase tracking-[0.5em] block">Service Scope</span>
-                            <p className="text-xl text-slate-500 font-light leading-relaxed">
+                        {/* Card 1: Baghdad Office */}
+                        <motion.div
+                            whileHover={{ y: -5, scale: 1.02 }}
+                            className="group relative bg-white/60 backdrop-blur-xl border border-slate-200/50 p-10 rounded-[2rem] transition-all duration-500 hover:bg-[#1e293b] hover:border-accent-gold/30 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-2xl overflow-hidden text-right flex flex-col items-end"
+                        >
+                            <div className="absolute inset-0 bg-accent-gold/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="flex items-center gap-3 mb-6 relative z-10">
+                                <span className="text-accent-gold text-[10px] font-black uppercase tracking-[0.5em]">Baghdad Office</span>
+                                <MapPin size={18} className="text-accent-gold" />
+                            </div>
+                            <p className="text-2xl font-bold text-[#1e293b] group-hover:text-white transition-colors duration-500 relative z-10 leading-snug">
+                                حي المنصور <br />
+                                <span className="text-lg font-light text-slate-500 group-hover:text-slate-300 transition-colors duration-500">شارع الأميرات - البرج الذهبي</span>
+                            </p>
+                            <div className="absolute bottom-0 right-0 w-full h-1 bg-accent-gold transform scale-x-0 group-hover:scale-x-100 origin-right transition-transform duration-700" />
+                        </motion.div>
+
+                        {/* Card 2: Prestige Line */}
+                        <motion.div
+                            whileHover={{ y: -5, scale: 1.02 }}
+                            className="group relative bg-white/60 backdrop-blur-xl border border-slate-200/50 p-10 rounded-[2rem] transition-all duration-500 hover:bg-[#1e293b] hover:border-accent-gold/30 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-2xl overflow-hidden text-right flex flex-col items-end"
+                        >
+                            <div className="absolute inset-0 bg-accent-gold/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="flex items-center gap-3 mb-6 relative z-10">
+                                <span className="text-accent-gold text-[10px] font-black uppercase tracking-[0.5em]">Prestige Line</span>
+                                <Phone size={18} className="text-accent-gold" />
+                            </div>
+                            <div className="space-y-2 relative z-10">
+                                <p className="text-3xl font-bold text-[#1e293b] group-hover:text-white transition-colors duration-500 tracking-widest" dir="ltr">0770 000 0000</p>
+                                <p className="text-lg font-light text-slate-500 group-hover:text-slate-300 transition-colors duration-500">concierge@elitehorizons.iq</p>
+                            </div>
+                            <div className="absolute bottom-0 right-0 w-full h-1 bg-accent-gold transform scale-x-0 group-hover:scale-x-100 origin-right transition-transform duration-700" />
+                        </motion.div>
+
+                        {/* Card 3: Service Scope */}
+                        <motion.div
+                            whileHover={{ y: -5, scale: 1.02 }}
+                            className="group relative bg-white/60 backdrop-blur-xl border border-slate-200/50 p-10 rounded-[2rem] transition-all duration-500 hover:bg-[#1e293b] hover:border-accent-gold/30 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-2xl overflow-hidden text-right flex flex-col items-end"
+                        >
+                            <div className="absolute inset-0 bg-accent-gold/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="flex items-center gap-3 mb-6 relative z-10">
+                                <span className="text-accent-gold text-[10px] font-black uppercase tracking-[0.5em]">Service Scope</span>
+                                <Globe size={18} className="text-accent-gold" />
+                            </div>
+                            <p className="text-lg text-slate-500 group-hover:text-slate-300 transition-colors duration-500 font-light leading-relaxed relative z-10">
                                 نحن نغطي كل ركن حيوي في العراق، من المراكز المالية في بغداد إلى آفاق الاستثمار في إقليم كردستان والبصرة.
                             </p>
-                        </div>
+                            <div className="absolute bottom-0 right-0 w-full h-1 bg-accent-gold transform scale-x-0 group-hover:scale-x-100 origin-right transition-transform duration-700" />
+                        </motion.div>
+
                     </div>
 
-                    {/* Calm Luxury Interaction Form */}
-                    <div className="order-1 lg:order-2 space-y-20 bg-white/40 backdrop-blur-2xl p-12 md:p-16 rounded-3xl border border-white/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden min-h-[500px]">
+                    {/* Right Side: The Contact Form (Takes 7 cols on lg) */}
+                    <div className="lg:col-span-7 order-1 lg:order-2 bg-white/60 backdrop-blur-2xl p-10 md:p-14 rounded-[2.5rem] border border-slate-200/50 shadow-xl relative overflow-hidden min-h-[600px] flex flex-col justify-center">
                         <AnimatePresence mode="wait">
                             {!submitted ? (
                                 <motion.div
@@ -79,50 +107,56 @@ export default function Contact() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0, y: -20 }}
-                                    className="space-y-20"
+                                    className="space-y-16"
                                 >
-                                    <div className="space-y-6">
-                                        <h2 className="text-4xl font-bold text-[#1e293b] tracking-tight italic">رسالة مباشرة</h2>
-                                        <div className="h-[1px] w-24 bg-accent-gold/40" />
+                                    <div className="space-y-4 text-right">
+                                        <h2 className="text-4xl font-black text-[#1e293b] tracking-tight">رسالة مباشرة</h2>
+                                        <div className="h-[2px] w-16 bg-accent-gold ml-auto" />
                                     </div>
 
-                                    <form onSubmit={handleSubmit} className="space-y-16">
-                                        <div className="space-y-12 text-right" dir="rtl">
+                                    <form onSubmit={handleSubmit} className="space-y-12">
+                                        <div className="space-y-10 text-right" dir="rtl">
+                                            {/* Name Input */}
                                             <div className="relative group">
                                                 <input
                                                     required
                                                     type="text"
                                                     placeholder=" "
-                                                    className="peer w-full bg-transparent border-b-2 border-slate-100 py-4 text-lg font-medium text-[#1e293b] outline-none focus:border-accent-gold transition-all"
+                                                    className="peer w-full bg-transparent border-b-2 border-slate-300 py-3 text-lg font-bold text-[#1e293b] outline-none focus:border-accent-gold transition-all"
                                                 />
-                                                <label className="absolute right-0 top-4 text-slate-400 text-xs font-black uppercase tracking-[0.3em] pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-accent-gold">الاسم الكامل</label>
+                                                <label className="absolute right-0 top-3 text-slate-400 text-xs font-black uppercase tracking-[0.2em] pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-accent-gold peer-valid:-top-6 peer-valid:text-slate-400">الاسم الكامل</label>
                                             </div>
+
+                                            {/* Email Input */}
                                             <div className="relative group">
                                                 <input
                                                     required
                                                     type="email"
                                                     placeholder=" "
-                                                    className="peer w-full bg-transparent border-b-2 border-slate-100 py-4 text-lg font-medium text-[#1e293b] outline-none focus:border-accent-gold transition-all"
+                                                    className="peer w-full bg-transparent border-b-2 border-slate-300 py-3 text-lg font-bold text-[#1e293b] outline-none focus:border-accent-gold transition-all"
                                                 />
-                                                <label className="absolute right-0 top-4 text-slate-400 text-xs font-black uppercase tracking-[0.3em] pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-accent-gold">البريد الإلكتروني</label>
+                                                <label className="absolute right-0 top-3 text-slate-400 text-xs font-black uppercase tracking-[0.2em] pointer-events-none transition-all peer-focus:-top-6 peer-focus:text-accent-gold peer-valid:-top-6 peer-valid:text-slate-400">البريد الإلكتروني</label>
                                             </div>
-                                            <div className="space-y-6">
-                                                <label className="text-slate-400 text-[10px] font-black uppercase tracking-[0.3em] block pr-2">سبب التواصل</label>
+
+                                            {/* Message Textarea */}
+                                            <div className="space-y-4 pt-4">
+                                                <label className="text-slate-500 text-[10px] font-black uppercase tracking-[0.3em] block pr-2">سبب التواصل</label>
                                                 <textarea
                                                     required
-                                                    rows="4"
-                                                    className="w-full bg-[#FDFCF8] border border-slate-100 rounded-2xl p-6 text-lg font-medium text-[#1e293b] outline-none focus:border-accent-gold transition-all resize-none shadow-sm"
+                                                    rows={5}
+                                                    className="w-full bg-white/50 border border-slate-200 rounded-2xl p-6 text-lg font-bold text-[#1e293b] outline-none focus:border-accent-gold focus:bg-white transition-all resize-none shadow-sm"
                                                 ></textarea>
                                             </div>
                                         </div>
 
+                                        {/* Submit Button */}
                                         <motion.button
                                             whileHover={{ scale: 1.02 }}
                                             whileTap={{ scale: 0.98 }}
-                                            className="group flex items-center justify-center gap-6 w-full py-6 bg-accent-gold text-dark rounded-full font-black uppercase tracking-[0.6em] text-[10px] shadow-2xl hover:bg-accent-gold-light transition-all duration-700"
+                                            className="group flex items-center justify-center gap-4 w-full py-6 bg-[#1e293b] text-accent-gold rounded-full font-black uppercase tracking-[0.5em] text-[11px] shadow-xl hover:bg-accent-gold hover:text-[#1e293b] transition-all duration-500"
                                         >
                                             <span>إرسال الاستفسار</span>
-                                            <Send size={18} />
+                                            <Send size={18} className="group-hover:-translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                         </motion.button>
                                     </form>
                                 </motion.div>
@@ -144,7 +178,7 @@ export default function Contact() {
                                     </div>
                                     <button
                                         onClick={() => setSubmitted(false)}
-                                        className="text-accent-gold font-bold text-xs uppercase tracking-[0.5em] hover:text-[#0f172a] transition-colors"
+                                        className="text-accent-gold font-bold text-xs uppercase tracking-[0.5em] hover:text-[#0f172a] transition-colors mt-8"
                                     >
                                         إرسال رسالة أخرى
                                     </button>

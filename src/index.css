@@ -3,7 +3,6 @@
 @theme {
   /* Ultra-Premium Warm Luxury Light Palette */
   --color-dark: #1e293b;
-  /* Slate 800 for high contrast but soft feel */
   --color-dark-card: #ffffff;
   --color-navy: #1d3557;
   --color-navy-light: #457b9d;
@@ -11,10 +10,8 @@
   --color-accent-gold-light: #d4b87e;
   --color-light: #ffffff;
   --color-light-muted: #64748b;
-  /* Slate 500 for secondary text */
   --color-glass-border: rgba(255, 255, 255, 0.6);
 
-  /* Visual Comfort & Anti-Overlap */
   --font-family-cairo: "Cairo", sans-serif;
 
   --shadow-luxury: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
@@ -29,35 +26,35 @@
   body {
     @apply bg-[#FDFCF8] text-[#1e293b] font-[family-name:var(--font-family-cairo)] antialiased selection:bg-accent-gold selection:text-white;
     line-height: 1.8;
+    overflow-x: hidden;
+    /* لمنع التمرر العرضي بالموبايل */
   }
 }
 
 @layer components {
 
-  /* Strict Container for Visual Comfort */
+  /* تعديل الكونتينر ليكون مستجيباً 100% */
   .container-comfort {
-    @apply max-w-7xl mx-auto px-6 md:px-12;
+    @apply max-w-7xl mx-auto px-5 md:px-10 lg:px-12 w-full;
   }
 
-  /* Radical Section Spacing */
+  /* تعديل مسافات الأقسام لتصغر بالموبايل وتكبر بالحاسبة */
   .section-comfort {
-    @apply py-32 md:py-40 lg:py-48;
+    @apply py-16 md:py-32 lg:py-40;
   }
 
-  /* Readability Constraint for Text Blocks */
   .text-readable {
-    @apply max-w-3xl mx-auto text-center leading-relaxed;
+    @apply max-w-3xl mx-auto text-center leading-relaxed px-4;
   }
 
-  /* Anti-Overlap Vertical Rhythm */
   .heading-v-rhythm {
-    @apply mb-12 md:mb-16;
+    @apply mb-8 md:mb-16;
   }
 }
 
-/* ── Custom Scrollbar ── */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -65,17 +62,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
-  border-radius: 999px;
-  border: 2px solid #FDFCF8;
-}
-
-::-webkit-scrollbar-thumb:hover {
   background: #cbd5e1;
-}
-
-/* ── Selection ── */
-::selection {
-  background: var(--color-accent-gold);
-  color: white;
+  border-radius: 999px;
 }

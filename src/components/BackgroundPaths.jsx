@@ -1,50 +1,36 @@
 import { motion } from 'framer-motion';
 
 export default function BackgroundPaths() {
+    // التعديل 1: رفعنا نسبة وضوح الألوان (Opacity) حتى تبرز أكثر
     const paths = [
-        "M-100,200 C150,100 350,300 600,200 S850,100 1100,200",
-        "M-100,400 C200,300 400,500 700,400 S1000,300 1300,400",
-        "M-100,600 C250,500 450,700 800,600 S1150,500 1500,600",
-        "M-200,800 C300,700 500,900 900,800 S1300,700 1700,800",
-        "M1200,-100 C1100,150 1300,350 1200,600 S1100,850 1200,1100",
-        "M200,-100 C100,200 300,400 200,700 S100,1000 200,1300",
+        { d: "M-10,20 C30,80 70,-10 110,50", color: "rgba(212, 175, 55, 0.6)" }, // ذهبي
+        { d: "M-10,80 C40,20 60,120 110,40", color: "rgba(29, 53, 87, 0.4)" },  // كحلي
+        { d: "M-10,50 C20,-20 80,120 110,60", color: "rgba(212, 175, 55, 0.5)" }, // ذهبي فاتح
+        { d: "M-10,10 C50,50 50,50 110,90", color: "rgba(29, 53, 87, 0.3)" },   // كحلي فاتح
+        { d: "M20,-10 C40,40 60,40 80,110", color: "rgba(212, 175, 55, 0.5)" },  // ذهبي عمودي
     ];
 
     return (
-        <div className="fixed inset-0 z-[-5] overflow-hidden pointer-events-none bg-[#FDFCF8]">
-            <svg
-                viewBox="0 0 1440 900"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-full h-full opacity-80"
-                preserveAspectRatio="xMidYMid slice"
-            >
-                {paths.map((path, i) => (
+        // التعديل 2: غيرنا الـ z-index إلى z-[-1] حتى تبقى بالخلفية دايماً
+        <div className="fixed inset-0 z-[-1] pointer-events-none overflow-hidden bg-[#F8FAFC]">
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                {paths.map((path, index) => (
                     <motion.path
-                        key={i}
-                        d={path}
-                        stroke={i % 2 === 0 ? "rgba(29, 53, 87, 0.2)" : "rgba(212, 175, 55, 0.35)"}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{
-                            pathLength: [0, 1, 0],
-                            opacity: [0, 1, 0],
-                            pathOffset: [0, 0.2, 0.5]
-                        }}
+                        key={index}
+                        d={path.d}
+                        stroke={path.color}
+                        strokeWidth="0.8" // التعديل 3: ضاعفنا السمك حتى تصير الخطوط بارزة وأنيقة
+                        fill="none"
+                        initial={{ strokeDasharray: "0 1000", strokeDashoffset: 0 }}
+                        animate={{ strokeDasharray: ["0 1000", "1000 0"], strokeDashoffset: [0, -1000] }}
                         transition={{
-                            duration: 12 + i * 2,
+                            duration: 25 + index * 5,
                             repeat: Infinity,
-                            ease: "easeInOut",
-                            delay: i * 1.5
+                            ease: "linear"
                         }}
                     />
                 ))}
             </svg>
-
-            {/* Soft Ambient Glows (Light Mode) */}
-            <div className="absolute top-[10%] left-[20%] w-[40%] h-[40%] bg-[#1d3557]/3 blur-[120px] rounded-full" />
-            <div className="absolute bottom-[10%] right-[20%] w-[40%] h-[40%] bg-[#c5a35d]/3 blur-[120px] rounded-full" />
         </div>
     );
 }
